@@ -174,7 +174,12 @@ Signiert wird die kanonische JSON-Darstellung (RFC 8785, JCS) des Pakets **ohne*
 2. Pflichtfelder vorhanden, Typen korrekt, alle IDs im jeweiligen Gültigkeitsbereich eindeutig.
 3. Alle referenzierten IDs existieren: `loesung` in Optionen bzw. Elementen, Lücken, Anlagen.
 4. `einfachauswahl` hat genau eine Lösung, `reihenfolge` ist eine vollständige Permutation, `zuordnung` deckt alle linken Elemente ab, bei `offen` stimmt `punkte` (falls angegeben) mit der Summe der Kriterien überein.
-5. Größenlimits eingehalten, Bild- und PDF-Daten mit erlaubtem MIME-Typ.
+5. Größenlimits eingehalten, Bild- und PDF-Daten mit erlaubtem MIME-Typ. Die wichtigsten Grenzen:
+   - IDs von Abschnitten, Aufgaben, Optionen und Anlagen: `[A-Za-z0-9_.-]`, 1–64 Zeichen
+   - `einfachauswahl`, `mehrfachauswahl`: 2–8 Optionen · `zuordnung`: links 2–10, rechts 2–15 · `reihenfolge`: 3–10 Elemente · Lücke: 2–8 Optionen · `offen`: 1–20 Kriterien
+   - Optionstext max. 2.000 Zeichen, Lückenoption max. 300, Frage/Erklärung/Situation max. 20.000
+   - `fach` max. 80, `thema` max. 120, `titel` (Anlage) max. 300, `variante` max. 40 Zeichen
+   - max. 100 Abschnitte, 100 Anlagen, 20 Anlagen je Aufgabe/Abschnitt, 20 Tags je Aufgabe
 6. Fehlermeldungen verständlich und mit Pfad (z. B. „Abschnitt s2, Aufgabe a7: Lösung ‚e' existiert nicht“).
 
 ## 10. Pakete richtig zuschneiden
