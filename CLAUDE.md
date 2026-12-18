@@ -31,6 +31,7 @@ Oliver ist kein Entwickler und neu bei Git/GitHub. Schritte (GitHub-Account, Pag
 - `werkzeuge/validate.py` (Paketprüfung) und `werkzeuge/build.py` (Paket in den Prototyp einbetten).
 - `lernpakete/` im Repo-Ordner ist ein Altbestand (erste FU-IT-Pakete) und per `.gitignore` ausgeschlossen. Maßgeblich ist die Lernzentrale.
 - Die App in `src/` (Vite + TypeScript + Svelte 5, Dexie, Zod, markdown-it, pdf.js, vite-plugin-pwa) ist gebaut: Phase 1 und 2 umgesetzt (Ordner-Bibliothek, Abfrage inkl. Hardcore, Karteikarten, Prüfungssimulation mit Pause und Note, Tagesziel/Serie/Verlauf, Sicherung). `npm test`, `npm run check`, `npm run vorschau`.
-- Offen: Veröffentlichung auf GitHub Pages (Konto mit Nicht-Microsoft-Adresse in Arbeit, Repo per `git init` angelegt, noch kein Commit), Playwright-Tests, Phase 3.
-- Commits nur mit der GitHub-noreply-Adresse, **nie** mit der Firmen-Mail aus der globalen Git-Konfiguration (Repo wird öffentlich).
+- Veröffentlicht: Repo `github.com/Grimoli/azubox` (öffentlich), App unter `https://grimoli.github.io/azubox/`. Jeder Push auf `main` baut und veröffentlicht über `.github/workflows/pages.yml`.
+- Offen: Playwright-Tests, Phase 3.
+- Commits nur als „Grimoli“ mit der GitHub-noreply-Adresse (lokal im Repo eingestellt), **nie** mit der Firmen-Mail aus der globalen Git-Konfiguration. Remote-URL enthält `Grimoli@`, damit Git das richtige GitHub-Konto nimmt.
 - Diese Datei und `docs/` werden manchmal aus dem Claude-Projekt „Quiz-Bot“ überschrieben. Dann Stand mit dem Code abgleichen und zusammenführen.
