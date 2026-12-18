@@ -1,0 +1,184 @@
+{
+  "format": "lernpaket",
+  "formatVersion": 1,
+  "id": "beispiel-wiso-berufsausbildung",
+  "version": 1,
+  "titel": "Beispiel: Berufsausbildung & Sozialversicherung",
+  "fach": "WiSo",
+  "thema": "Berufsausbildung",
+  "beschreibung": "Beispielpaket mit **allen Aufgabentypen**, einer Ausgangssituation und einer Anlage. Dient als Testdatei für die App.",
+  "modus": "pruefung",
+  "dauerMinuten": 15,
+  "erstellt": "2026-11-03",
+  "autor": "Quiz-Bot",
+  "quelle": "Allgemeines Beispiel (BBiG, Grundlagen Sozialversicherung)",
+  "anlagen": [
+    {
+      "id": "anl1",
+      "titel": "Auszug aus dem Ausbildungsvertrag",
+      "typ": "tabelle",
+      "inhalt": "| Angabe | Wert |\n|---|---|\n| Auszubildende | Lena Berger |\n| Beginn der Ausbildung | 01.08.2026 |\n| Dauer | 3 Jahre |\n| Probezeit | 3 Monate |\n| Vergütung 1. Ausbildungsjahr | 1.000,00 € brutto |"
+    }
+  ],
+  "abschnitte": [
+    {
+      "id": "s1",
+      "titel": "Teil 1: Grundlagen",
+      "aufgaben": [
+        {
+          "id": "a1",
+          "typ": "einfachauswahl",
+          "frage": "Welches Gesetz regelt die Rechte und Pflichten im Berufsausbildungsverhältnis?",
+          "optionen": [
+            {"id": "a", "text": "Handelsgesetzbuch (HGB)"},
+            {"id": "b", "text": "Berufsbildungsgesetz (BBiG)"},
+            {"id": "c", "text": "Betriebsverfassungsgesetz (BetrVG)"},
+            {"id": "d", "text": "Bürgerliches Gesetzbuch (BGB)"}
+          ],
+          "loesung": "b",
+          "punkte": 5,
+          "erklaerung": "Das **BBiG** regelt u. a. Ausbildungsvertrag, Probezeit, Pflichten von Ausbildenden und Auszubildenden sowie die Kündigung. HGB und BGB sind allgemeines Recht, das BetrVG regelt die Mitbestimmung im Betrieb.",
+          "tags": ["BBiG"],
+          "schwierigkeit": 1
+        },
+        {
+          "id": "a2",
+          "typ": "mehrfachauswahl",
+          "frage": "Welche Zweige der Sozialversicherung werden **grundsätzlich von Arbeitgeber und Arbeitnehmer gemeinsam** finanziert? Wählen Sie **drei** Antworten.",
+          "optionen": [
+            {"id": "a", "text": "Krankenversicherung"},
+            {"id": "b", "text": "Rentenversicherung"},
+            {"id": "c", "text": "Unfallversicherung"},
+            {"id": "d", "text": "Arbeitslosenversicherung"}
+          ],
+          "loesung": ["a", "b", "d"],
+          "bewertung": "teilpunkte",
+          "punkte": 15,
+          "erklaerung": "Kranken-, Renten- und Arbeitslosenversicherung (ebenso die Pflegeversicherung) werden grundsätzlich gemeinsam getragen. Die **gesetzliche Unfallversicherung** finanziert der Arbeitgeber allein über die Berufsgenossenschaft.",
+          "tipp": "Ein Zweig wird ausschließlich vom Arbeitgeber bezahlt.",
+          "tags": ["Sozialversicherung"],
+          "schwierigkeit": 2
+        },
+        {
+          "id": "a3",
+          "typ": "wahrfalsch",
+          "frage": "Die Beiträge zur gesetzlichen Unfallversicherung trägt der Arbeitgeber allein.",
+          "loesung": true,
+          "punkte": 5,
+          "erklaerung": "**Richtig.** Träger sind die Berufsgenossenschaften, die Beiträge zahlt ausschließlich der Arbeitgeber.",
+          "tags": ["Sozialversicherung"],
+          "schwierigkeit": 1
+        },
+        {
+          "id": "a4",
+          "typ": "zuordnung",
+          "frage": "Ordnen Sie jeder Rechtsform die passende Haftung zu.",
+          "links": [
+            {"id": "l1", "text": "Einzelunternehmen (Inhaber)"},
+            {"id": "l2", "text": "GmbH (Gesellschafter)"},
+            {"id": "l3", "text": "KG (Kommanditist)"}
+          ],
+          "rechts": [
+            {"id": "r1", "text": "Haftung bis zur Höhe der Einlage"},
+            {"id": "r2", "text": "Unbeschränkt, auch mit dem Privatvermögen"},
+            {"id": "r3", "text": "Gesellschafter haften nicht persönlich, es haftet das Gesellschaftsvermögen"},
+            {"id": "r4", "text": "Haftung nur mit dem Privatvermögen"}
+          ],
+          "loesung": {"l1": "r2", "l2": "r3", "l3": "r1"},
+          "bewertung": "teilpunkte",
+          "punkte": 15,
+          "erklaerung": "Der Einzelunternehmer haftet unbeschränkt und persönlich. Bei der GmbH haftet die Gesellschaft mit ihrem Vermögen, nicht die Gesellschafter persönlich. Der Kommanditist haftet nur bis zur Höhe seiner Einlage. „Nur mit dem Privatvermögen“ trifft auf keine Rechtsform zu.",
+          "tags": ["Rechtsformen"],
+          "schwierigkeit": 2
+        },
+        {
+          "id": "a5",
+          "typ": "reihenfolge",
+          "frage": "Bringen Sie die Schritte beim Abschluss eines Kaufvertrags in die übliche Reihenfolge.",
+          "elemente": [
+            {"id": "e1", "text": "Angebot des Lieferanten"},
+            {"id": "e2", "text": "Bestellung des Kunden"},
+            {"id": "e3", "text": "Anfrage des Kunden"},
+            {"id": "e4", "text": "Auftragsbestätigung des Lieferanten"}
+          ],
+          "loesung": ["e3", "e1", "e2", "e4"],
+          "punkte": 10,
+          "erklaerung": "Anfrage → Angebot → Bestellung → Auftragsbestätigung. Die Anfrage ist rechtlich unverbindlich. Folgt auf ein verbindliches Angebot eine rechtzeitige Bestellung, ist der Vertrag bereits geschlossen. Die Auftragsbestätigung bestätigt ihn dann.",
+          "tags": ["Kaufvertrag"],
+          "schwierigkeit": 1
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "titel": "Teil 2: Fallsituation Ausbildungsvertrag",
+      "situation": "Lena Berger hat am **01.08.2026** ihre Ausbildung begonnen. Ihr Ausbildungsvertrag liegt als Anlage bei. Beantworten Sie die folgenden Fragen anhand der Anlage und Ihrer Kenntnisse des BBiG.",
+      "anlagen": ["anl1"],
+      "aufgaben": [
+        {
+          "id": "a6",
+          "typ": "lueckentext",
+          "frage": "Ergänzen Sie den Text zur Probezeit.",
+          "text": "Die Probezeit muss laut BBiG mindestens {{l1}} und darf höchstens {{l2}} betragen. Während der Probezeit kann das Ausbildungsverhältnis {{l3}} gekündigt werden.",
+          "luecken": {
+            "l1": {"optionen": ["zwei Wochen", "einen Monat", "drei Monate"], "loesung": "einen Monat"},
+            "l2": {"optionen": ["drei Monate", "vier Monate", "sechs Monate"], "loesung": "vier Monate"},
+            "l3": {"optionen": ["jederzeit ohne Einhaltung einer Kündigungsfrist", "nur mit einer Frist von vier Wochen", "nur aus wichtigem Grund"], "loesung": "jederzeit ohne Einhaltung einer Kündigungsfrist"}
+          },
+          "bewertung": "teilpunkte",
+          "punkte": 15,
+          "erklaerung": "Nach § 20 BBiG beträgt die Probezeit **mindestens einen Monat und höchstens vier Monate**. Nach § 22 BBiG kann während der Probezeit **jederzeit ohne Kündigungsfrist** gekündigt werden, die Kündigung muss aber schriftlich erfolgen.",
+          "tags": ["BBiG", "Probezeit"],
+          "schwierigkeit": 2
+        },
+        {
+          "id": "a7",
+          "typ": "einfachauswahl",
+          "frage": "Bis zu welchem Tag endet Lenas Probezeit laut Anlage?",
+          "anlagen": ["anl1"],
+          "optionen": [
+            {"id": "a", "text": "31.08.2026"},
+            {"id": "b", "text": "30.09.2026"},
+            {"id": "c", "text": "31.10.2026"},
+            {"id": "d", "text": "30.11.2026"}
+          ],
+          "loesung": "c",
+          "punkte": 10,
+          "erklaerung": "Beginn 01.08.2026 + 3 Monate Probezeit: Die Probezeit endet mit Ablauf des **31.10.2026**.",
+          "tags": ["Probezeit"],
+          "schwierigkeit": 1
+        },
+        {
+          "id": "a8",
+          "typ": "zahl",
+          "frage": "Im 2. Ausbildungsjahr steigt Lenas Vergütung um **4,5 %** gegenüber dem 1. Jahr (siehe Anlage). Wie hoch ist die neue monatliche Bruttovergütung?",
+          "anlagen": ["anl1"],
+          "loesung": 1045.00,
+          "toleranz": 0.01,
+          "toleranzArt": "absolut",
+          "einheit": "€",
+          "nachkommastellen": 2,
+          "rechenweg": "1.000,00 € × 1,045 = **1.045,00 €**",
+          "punkte": 10,
+          "erklaerung": "Eine Erhöhung um 4,5 % entspricht einer Multiplikation mit 1,045.",
+          "tags": ["Rechnen", "Vergütung"],
+          "schwierigkeit": 1
+        },
+        {
+          "id": "a9",
+          "typ": "offen",
+          "frage": "Nennen Sie **zwei Pflichten des Ausbildenden** nach dem BBiG.",
+          "musterloesung": "Mögliche Antworten (zwei genügen):\n\n- Ausbildungsmittel (z. B. Werkzeuge, Werkstoffe) **kostenlos** zur Verfügung stellen\n- Zum Besuch der Berufsschule anhalten und dafür **freistellen**\n- Eine **angemessene Vergütung** zahlen\n- Die Auszubildenden charakterlich fördern und vor Gefährdungen schützen\n- Den Ausbildungsnachweis durchsehen\n- Nur Aufgaben übertragen, die dem Ausbildungszweck dienen",
+          "kriterien": [
+            {"text": "Erste zutreffende Pflicht genannt", "punkte": 7.5},
+            {"text": "Zweite zutreffende Pflicht genannt", "punkte": 7.5}
+          ],
+          "punkte": 15,
+          "erklaerung": "Die Pflichten des Ausbildenden stehen vor allem in §§ 14–19 BBiG. Für die Selbstbewertung zählt jede inhaltlich zutreffende Pflicht.",
+          "tags": ["BBiG", "Pflichten"],
+          "schwierigkeit": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+/* Azubox – globale Gestaltung. Systemschriften, eine Akzentfarbe, hell und dunkel. */
+
+:root {
+  --bg: #f6f7fb;
+  --flaeche: #ffffff;
+  --flaeche-2: #eef0f7;
+  --text: #1b1d29;
+  --text-2: #565b70;
+  --rand: #dcdfea;
+  --akzent: #4f46e5;
+  --akzent-hover: #4338ca;
+  --akzent-text: #ffffff;
+  --akzent-weich: #eceeff;
+  --gut: #137a37;
+  --gut-weich: #e3f5e9;
+  --schlecht: #bd2329;
+  --schlecht-weich: #fde7e7;
+  --teil: #965400;
+  --teil-weich: #fff1d6;
+  --schatten: 0 1px 2px rgb(20 22 40 / 0.06), 0 4px 16px rgb(20 22 40 / 0.06);
+  --radius: 14px;
+  --radius-klein: 10px;
+  --breite: 46rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='hell']) {
+    --bg: #101219;
+    --flaeche: #191c26;
+    --flaeche-2: #232735;
+    --text: #eceef5;
+    --text-2: #a6abbe;
+    --rand: #2e3344;
+    --akzent: #8f89ff;
+    --akzent-hover: #a7a2ff;
+    --akzent-text: #101219;
+    --akzent-weich: #252848;
+    --gut: #56d184;
+    --gut-weich: #14301f;
+    --schlecht: #ff8080;
+    --schlecht-weich: #3b191c;
+    --teil: #f2b54e;
+    --teil-weich: #382a11;
+    --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dunkel'] {
+  --bg: #101219;
+  --flaeche: #191c26;
+  --flaeche-2: #232735;
+  --text: #eceef5;
+  --text-2: #a6abbe;
+  --rand: #2e3344;
+  --akzent: #8f89ff;
+  --akzent-hover: #a7a2ff;
+  --akzent-text: #101219;
+  --akzent-weich: #252848;
+  --gut: #56d184;
+  --gut-weich: #14301f;
+  --schlecht: #ff8080;
+  --schlecht-weich: #3b191c;
+  --teil: #f2b54e;
+  --teil-weich: #382a11;
+  --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 0.75em;
+}
+
+a {
+  color: var(--akzent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--akzent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.nur-screenreader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Bausteine ---------- */
+
+.inhalt {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 1rem 1rem calc(6rem + env(safe-area-inset-bottom));
+}
+
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--schatten);
+}
+
+.leise {
+  color: var(--text-2);
+}
+
+.klein {
+  font-size: 0.875rem;
+}
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--rand);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.05s;
+}
+.knopf:hover {
+  border-color: var(--akzent);
+}
+.knopf:active {
+  transform: scale(0.98);
+}
+.knopf:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.knopf.primaer {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--akzent-text);
+}
+.knopf.primaer:hover:not(:disabled) {
+  background: var(--akzent-hover);
+}
+.knopf.gefahr {
+  color: var(--schlecht);
+}
+.knopf.gefahr.voll {
+  background: var(--schlecht);
+  border-color: var(--schlecht);
+  color: #fff;
+}
+.knopf.text {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.6rem;
+}
+.knopf.text:hover {
+  background: var(--flaeche-2);
+}
+.knopf.breit {
+  width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip.akzent {
+  background: var(--akzent-weich);
+  color: var(--akzent);
+}
+
+.balken {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  overflow: hidden;
+  display: flex;
+}
+.balken > span {
+  display: block;
+  height: 100%;
+}
+.balken .sicher {
+  background: var(--gut);
+}
+.balken .bearbeitet {
+  background: var(--akzent);
+  opacity: 0.45;
+}
+
+.meldung {
+  border-radius: var(--radius-klein);
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+}
+.meldung.gut {
+  background: var(--gut-weich);
+  border-color: color-mix(in srgb, var(--gut) 30%, transparent);
+}
+.meldung.schlecht {
+  background: var(--schlecht-weich);
+  border-color: color-mix(in srgb, var(--schlecht) 30%, transparent);
+}
+.meldung.teil {
+  background: var(--teil-weich);
+  border-color: color-mix(in srgb, var(--teil) 30%, transparent);
+}
+.meldung ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/* ---------- Markdown aus Paketen ---------- */
+
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md ul,
+.md ol {
+  padding-left: 1.3rem;
+  margin: 0 0 0.75em;
+}
+.md li + li {
+  margin-top: 0.2em;
+}
+.md code {
+  background: var(--flaeche-2);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+.md pre {
+  background: var(--flaeche-2);
+  padding: 0.75rem;
+  border-radius: var(--radius-klein);
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md .tabelle {
+  overflow-x: auto;
+  margin: 0 0 0.75em;
+  border: 1px solid var(--rand);
+  border-radius: var(--radius-klein);
+}
+.md table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.md th,
+.md td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--rand);
+  vertical-align: top;
+}
+.md tr:last-child td {
+  border-bottom: none;
+}
+.md th {
+  background: var(--flaeche-2);
+  font-weight: 600;
+}
+.md blockquote {
+  margin: 0 0 0.75em;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--rand);
+  color: var(--text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Antworten (gemeinsam für alle Aufgabentypen) ---------- */
+
+.wahlen {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.wahl {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--rand);
+  border-radius: var(--radius-klein);
+  background: var(--flaeche);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.wahl:hover {
+  border-color: color-mix(in srgb, var(--akzent) 60%, var(--rand));
+}
+.wahl:has(input:focus-visible) {
+  outline: 3px solid var(--akzent);
+  outline-offset: 2px;
+}
+.wahl input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wahl .marke {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 8px;
+  border: 2px solid var(--rand);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+.wahl.rund .marke {
+  border-radius: 50%;
+}
+.wahl .wahl-text {
+  flex: 1;
+  padding-top: 0.1rem;
+}
+.wahl.gewaehlt {
+  border-color: var(--akzent);
+  background: var(--akzent-weich);
+}
+.wahl.gewaehlt .marke {
+  background: var(--akzent);
+  border-color: var(--akzent);
+  color: var(--akzent-text);
+}
+.wahl.gesperrt {
+  cursor: default;
+}
+.wahl.gesperrt:hover {
+  border-color: var(--rand);
+}
+.wahl.ist-richtig {
+  border-color: var(--gut);
+  background: var(--gut-weich);
+}
+.wahl.ist-richtig .marke {
+  background: var(--gut);
+  border-color: var(--gut);
+  color: #fff;
+}
+.wahl.ist-falsch {
+  border-color: var(--schlecht);
+  background: var(--schlecht-weich);
+}
+.wahl.ist-falsch .marke {
+  background: var(--schlecht);
+  border-color: var(--schlecht);
+  color: #fff;
+}
+
+.urteil-zeichen {
+  flex: none;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding-top: 0.15rem;
+  white-space: nowrap;
+}
+.urteil-zeichen.gut {
+  color: var(--gut);
+}
+.urteil-zeichen.schlecht {
+  color: var(--schlecht);
+}
+
+.auswahlfeld {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--flaeche);
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+    linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  border: 2px solid var(--rand);
+  border-radius: var(--radius-klein);
+  min-height: 44px;
+  padding: 0.45rem 2rem 0.45rem 0.7rem;
+  max-width: 100%;
+  cursor: pointer;
+}
+.auswahlfeld:focus-visible {
+  border-color: var(--akzent);
+}
+.auswahlfeld.gewaehlt {
+  border-color: var(--akzent);
+}
+.auswahlfeld.ist-richtig {
+  border-color: var(--gut);
+  background-color: var(--gut-weich);
+}
+.auswahlfeld.ist-falsch {
+  border-color: var(--schlecht);
+  background-color: var(--schlecht-weich);
+}
+.auswahlfeld:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.loesungshinweis {
+  color: var(--gut);
+  font-weight: 600;
+  font-size: 0.9rem;
+}

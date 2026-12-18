@@ -1,0 +1,18 @@
+# Echte Lernpakete und daraus gebaute Seiten gehören NICHT ins öffentliche Repo
+lernpakete/
+*.lern.html
+*.lern.json
+!beispiele/*.lern.json
+
+# Lokale Claude-Einstellungen (enthalten Pfade dieses Rechners)
+.claude/settings.local.json
+
+# Werkzeuge und Build-Ausgaben
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+
+# Erzeugte Lernseiten (echte Inhalte)
+Claude outputs/
